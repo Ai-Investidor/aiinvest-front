@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Alpha Advisor Design System - Professional Financial AI Interface
+All colors MUST be HSL format for proper theme support.
+*/
+
+@layer base {
+  :root {
+    /* Light Mode Colors */
+    --background: 0 0% 100%;
+    --foreground: 200 12% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 12% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 12% 10%;
+
+    --primary: 211 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 17% 96%;
+    --secondary-foreground: 200 12% 10%;
+
+    --muted: 210 17% 96%;
+    --muted-foreground: 215 13% 47%;
+
+    --accent: 211 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 159 100% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 17% 96%;
+    --input: 210 17% 96%;
+    --ring: 211 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar Colors */
+    --sidebar-background: 210 17% 96%;
+    --sidebar-foreground: 200 12% 10%;
+    --sidebar-primary: 211 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 17% 92%;
+    --sidebar-accent-foreground: 200 12% 10%;
+    --sidebar-border: 210 17% 90%;
+    --sidebar-ring: 211 100% 60%;
+
+    /* Custom financial colors */
+    --financial-positive: 159 100% 38%;
+    --financial-negative: 0 100% 65%;
+    --financial-neutral: 215 13% 47%;
+  }
+
+  .dark {
+    /* Dark Mode - Primary Theme */
+    --background: 213 84% 5%;
+    --foreground: 210 20% 89%;
+
+    --card: 213 45% 12%;
+    --card-foreground: 210 20% 89%;
+
+    --popover: 213 45% 12%;
+    --popover-foreground: 210 20% 89%;
+
+    --primary: 211 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 213 45% 12%;
+    --secondary-foreground: 210 20% 89%;
+
+    --muted: 213 45% 12%;
+    --muted-foreground: 215 17% 63%;
+
+    --accent: 211 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 159 100% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 45% 12%;
+    --input: 213 45% 12%;
+    --ring: 211 100% 60%;
+
+    /* Sidebar Dark Mode */
+    --sidebar-background: 213 45% 12%;
+    --sidebar-foreground: 210 20% 89%;
+    --sidebar-primary: 211 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 35% 15%;
+    --sidebar-accent-foreground: 210 20% 89%;
+    --sidebar-border: 213 35% 15%;
+    --sidebar-ring: 211 100% 60%;
+
+    /* Financial colors remain consistent */
+    --financial-positive: 159 100% 38%;
+    --financial-negative: 0 100% 65%;
+    --financial-neutral: 215 17% 63%;
+  }
+
+  /* Custom gradients and effects */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, 
+      hsl(var(--muted)) 25%, 
+      hsl(var(--accent) / 0.1) 50%, 
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
